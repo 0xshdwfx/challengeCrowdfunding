@@ -18,7 +18,7 @@ contract CrowdFund {
 
     FundingRecipient public fundingRecipient;
     mapping(address => uint256) public balances;
-    bool public openToWithdraw = true;
+    bool public openToWithdraw;
 
     ////////////////
     /// Events /////
@@ -55,6 +55,7 @@ contract CrowdFund {
         if (!openToWithdraw) revert NotOpenToWithdraw();
 
         uint256 amount = balances[msg.sender];
+        // protect against reentrancy attacks by clearing balance
         balances[msg.sender] = 0;
 
         (bool success,) = msg.sender.call{value: amount}("");
