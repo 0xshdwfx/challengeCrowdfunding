@@ -83,6 +83,15 @@ contract CrowdFund {
     ////////////////////////
 
     function timeLeft() public view returns (uint256) {
-        return 0;
+        if (block.timestamp >= deadline) return 0;
+
+        uint256 amountOfTimeLeft = deadline - block.timestamp;
+
+        return amountOfTimeLeft;
     }
+
+    // same as above function
+    // function timeLeft() public view returns (uint256) {
+    //     return deadline > block.timestamp ? deadline - block.timestamp : 0;
+    // }
 }
