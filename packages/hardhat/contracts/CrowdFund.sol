@@ -12,6 +12,7 @@ contract CrowdFund {
     error NotOpenToWithdraw();
     error WithdrawTransferFailed(address to, uint256 amount);
     error TooEarly(uint256 deadline, uint256 currentTimestamp);
+    error FundingRecipientNotComplete();
 
     //////////////////////
     /// State Variables //
@@ -34,6 +35,7 @@ contract CrowdFund {
     ///////////////////
 
     modifier notCompleted() {
+        if (fundingRecipient.completed()) revert FundingRecipientNotComplete();
         _;
     }
 
