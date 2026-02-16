@@ -76,7 +76,9 @@ contract CrowdFund {
         }
     }
 
-    receive() external payable {}
+    receive() external payable {
+        contribute();
+    }
 
     ////////////////////////
     /// View Functions /////
@@ -90,7 +92,7 @@ contract CrowdFund {
         return amountOfTimeLeft;
     }
 
-    // same as above function
+    /*  same as above function */
     // function timeLeft() public view returns (uint256) {
     //     return deadline > block.timestamp ? deadline - block.timestamp : 0;
     // }
